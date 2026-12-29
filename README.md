@@ -2,7 +2,7 @@
 
 **Bartzmod — additional CAN telemetry for Siemens BMW engine control units.**
 
-Follow project updates on Instagram: [@bartzmod](https://www.instagram.com/bartzmod/).
+Follow project updates on Instagram: [@bartz_mod](https://www.instagram.com/bartz_mod/).
 
 Two additional CAN frames provide engine and tuning data for aftermarket displays and data loggers, including Hryder and D-Dash. Factory CAN traffic is retained. The patches are transmission-only (TX only): no CAN command reception, map switching or external engine control.
 
