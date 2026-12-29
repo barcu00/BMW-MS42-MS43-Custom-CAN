@@ -1,0 +1,127 @@
+{
+  "endianness": "little",
+  "frames": [
+    {
+      "id": "0x6A1",
+      "params": [
+        {
+          "param": "USER_CAN_1",
+          "offset": 0,
+          "len": 1,
+          "mult": 0.0196078431372549,
+          "add": 0,
+          "name": "AUX2 Etanol V"
+        },
+        {
+          "param": "USER_CAN_2",
+          "offset": 2,
+          "len": 1,
+          "mult": 0.0196078431372549,
+          "add": 0,
+          "name": "AUX1 AFR V"
+        },
+        {
+          "param": "USER_CAN_3",
+          "offset": 5,
+          "len": 1,
+          "mult": 0.375,
+          "add": 0,
+          "name": "KR max deg"
+        },
+        {
+          "param": "USER_CAN_4",
+          "offset": 6,
+          "len": 1,
+          "mult": 0.5,
+          "add": -40,
+          "name": "Zaplon sr deg"
+        },
+        {
+          "param": "USER_CAN_5",
+          "offset": 7,
+          "len": 1,
+          "mult": 0.1,
+          "add": 0,
+          "name": "Wtrysk B1 ms"
+        },
+        {
+          "param": "USER_CAN_9",
+          "offset": 1,
+          "len": 1,
+          "mult": 0.398406374502,
+          "add": 0,
+          "name": "TPS pct"
+        },
+        {
+          "param": "USER_CAN_10",
+          "offset": 4,
+          "len": 1,
+          "mult": 0.747058824,
+          "add": -48,
+          "name": "IAT degC"
+        },
+        {
+          "param": "USER_CAN_14",
+          "offset": 3,
+          "len": 1,
+          "mult": 0.10196078431372549,
+          "add": 0,
+          "name": "ECU VBAT V"
+        }
+      ]
+    },
+    {
+      "id": "0x6A2",
+      "params": [
+        {
+          "param": "USER_CAN_6",
+          "offset": 0,
+          "len": 1,
+          "mult": 0.390625,
+          "add": -50,
+          "name": "STFT B1 pct"
+        },
+        {
+          "param": "USER_CAN_7",
+          "offset": 1,
+          "len": 1,
+          "mult": 0.390625,
+          "add": -50,
+          "name": "STFT B2 pct"
+        },
+        {
+          "param": "USER_CAN_8",
+          "offset": 4,
+          "len": 2,
+          "mult": 0.021194781,
+          "add": 0,
+          "name": "Load mg suw"
+        },
+        {
+          "param": "USER_CAN_11",
+          "offset": 2,
+          "len": 1,
+          "mult": 0.375,
+          "add": 60,
+          "name": "VANOS IN deg"
+        },
+        {
+          "param": "USER_CAN_12",
+          "offset": 3,
+          "len": 1,
+          "mult": -0.375,
+          "add": -60,
+          "name": "VANOS EX deg"
+        },
+        {
+          "param": "USER_CAN_13",
+          "offset": 6,
+          "len": 2,
+          "mult": 0.021194781,
+          "add": 0,
+          "name": "MAF IGA mg suw"
+        }
+      ]
+    }
+  ]
+}

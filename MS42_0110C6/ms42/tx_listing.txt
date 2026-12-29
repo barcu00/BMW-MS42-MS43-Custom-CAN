@@ -1,0 +1,184 @@
+; Siemens MS42 0110C6, DPP 0x12 0x14 0x13 0x03
+61120  F6 F4 E0 EF  mov [0xEFE0], r4                  ; CAN object 14 MCR
+61124  EC 88        push PSW
+61126  EC F4        push r4
+61128  EC F5        push r5
+6112A  F3 F8 A7 EF  movb rl4, [0xEFA7]                ; CAN object 10 data 0
+6112E  09 81        addb rl4, #1
+61130  69 83        andb rl4, #3
+61132  F7 F8 A7 EF  movb [0xEFA7], rl4                ; CAN object 10 data 0
+61136  49 82        cmpb rl4, #2
+61138  EA 20 F8 12  jmpa cc_EQ, 0x612F8
+6113C  49 80        cmpb rl4, #0
+6113E  EA 30 60 13  jmpa cc_NE, 0x61360
+61142  F2 F4 00 EF  mov r4, [0xEF00]                  ; CAN C1CSR
+61146  66 F4 01 80  and r4, #0x8001
+6114A  EA 30 60 13  jmpa cc_NE, 0x61360
+6114E  F2 F4 80 EF  mov r4, [0xEF80]                  ; CAN object 8 MCR
+61152  66 F4 C0 30  and r4, #0x30C0
+61156  46 F4 80 10  cmp r4, #0x1080
+6115A  EA 30 60 13  jmpa cc_NE, 0x61360
+6115E  E6 F4 FF FA  mov r4, #0xFAFF
+61162  F6 F4 80 EF  mov [0xEF80], r4                  ; CAN object 8 MCR
+61166  F2 F4 9C FC  mov r4, [0xFC9C]                  ; IRAM
+6116A  66 F4 FF 03  and r4, #0x03FF
+6116E  7C 24        shr r4, #2
+61170  F7 F8 87 EF  movb [0xEF87], rl4                ; CAN object 8 data 0
+61174  C2 F4 B7 FA  movbz r4, [0xFAB7]                ; IRAM
+61178  F0 54        mov r5, r4
+6117A  5C 84        shl r4, #8
+6117C  20 45        sub r4, r5
+6117E  20 45        sub r4, r5
+61180  20 45        sub r4, r5
+61182  20 45        sub r4, r5
+61184  20 45        sub r4, r5
+61186  06 F4 80 00  add r4, #0x0080
+6118A  7C 84        shr r4, #8
+6118C  F7 F8 88 EF  movb [0xEF88], rl4                ; CAN object 8 data 1
+61190  F2 F4 9E FC  mov r4, [0xFC9E]                  ; IRAM
+61194  66 F4 FF 03  and r4, #0x03FF
+61198  7C 24        shr r4, #2
+6119A  F7 F8 89 EF  movb [0xEF89], rl4                ; CAN object 8 data 2
+6119E  F3 F8 22 C4  movb rl4, [0xC422]                ; 0x0C422
+611A2  F7 F8 8A EF  movb [0xEF8A], rl4                ; CAN object 8 data 3
+611A6  F3 F8 25 C4  movb rl4, [0xC425]                ; 0x0C425
+611AA  F7 F8 8B EF  movb [0xEF8B], rl4                ; CAN object 8 data 4
+611AE  E6 F5 80 00  mov r5, #0x0080
+611B2  F3 F8 64 C4  movb rl4, [0xC464]                ; 0x0C464
+611B6  49 80        cmpb rl4, #0
+611B8  2D 06        jmpr cc_EQ, 0x611C6
+611BA  47 F8 80 00  cmpb rl4, #0x80
+611BE  ED 03        jmpr cc_UGT, 0x611C6
+611C0  41 8A        cmpb rl4, rl5
+611C2  9D 01        jmpr cc_UGE, 0x611C6
+611C4  F1 A8        movb rl5, rl4
+611C6  F3 F8 65 C4  movb rl4, [0xC465]                ; 0x0C465
+611CA  49 80        cmpb rl4, #0
+611CC  2D 06        jmpr cc_EQ, 0x611DA
+611CE  47 F8 80 00  cmpb rl4, #0x80
+611D2  ED 03        jmpr cc_UGT, 0x611DA
+611D4  41 8A        cmpb rl4, rl5
+611D6  9D 01        jmpr cc_UGE, 0x611DA
+611D8  F1 A8        movb rl5, rl4
+611DA  F3 F8 66 C4  movb rl4, [0xC466]                ; 0x0C466
+611DE  49 80        cmpb rl4, #0
+611E0  2D 06        jmpr cc_EQ, 0x611EE
+611E2  47 F8 80 00  cmpb rl4, #0x80
+611E6  ED 03        jmpr cc_UGT, 0x611EE
+611E8  41 8A        cmpb rl4, rl5
+611EA  9D 01        jmpr cc_UGE, 0x611EE
+611EC  F1 A8        movb rl5, rl4
+611EE  F3 F8 67 C4  movb rl4, [0xC467]                ; 0x0C467
+611F2  49 80        cmpb rl4, #0
+611F4  2D 06        jmpr cc_EQ, 0x61202
+611F6  47 F8 80 00  cmpb rl4, #0x80
+611FA  ED 03        jmpr cc_UGT, 0x61202
+611FC  41 8A        cmpb rl4, rl5
+611FE  9D 01        jmpr cc_UGE, 0x61202
+61200  F1 A8        movb rl5, rl4
+61202  F3 F8 68 C4  movb rl4, [0xC468]                ; 0x0C468
+61206  49 80        cmpb rl4, #0
+61208  2D 06        jmpr cc_EQ, 0x61216
+6120A  47 F8 80 00  cmpb rl4, #0x80
+6120E  ED 03        jmpr cc_UGT, 0x61216
+61210  41 8A        cmpb rl4, rl5
+61212  9D 01        jmpr cc_UGE, 0x61216
+61214  F1 A8        movb rl5, rl4
+61216  F3 F8 69 C4  movb rl4, [0xC469]                ; 0x0C469
+6121A  49 80        cmpb rl4, #0
+6121C  2D 06        jmpr cc_EQ, 0x6122A
+6121E  47 F8 80 00  cmpb rl4, #0x80
+61222  ED 03        jmpr cc_UGT, 0x6122A
+61224  41 8A        cmpb rl4, rl5
+61226  9D 01        jmpr cc_UGE, 0x6122A
+61228  F1 A8        movb rl5, rl4
+6122A  E6 F4 80 00  mov r4, #0x0080
+6122E  20 45        sub r4, r5
+61230  F7 F8 8C EF  movb [0xEF8C], rl4                ; CAN object 8 data 5
+61234  E6 F5 04 07  mov r5, #0x0704
+61238  C2 F4 3D E5  movbz r4, [0xE53D]                ; XRAM
+6123C  20 54        sub r5, r4
+6123E  C2 F4 3E E5  movbz r4, [0xE53E]                ; XRAM
+61242  20 54        sub r5, r4
+61244  C2 F4 3F E5  movbz r4, [0xE53F]                ; XRAM
+61248  20 54        sub r5, r4
+6124A  C2 F4 40 E5  movbz r4, [0xE540]                ; XRAM
+6124E  20 54        sub r5, r4
+61250  C2 F4 41 E5  movbz r4, [0xE541]                ; XRAM
+61254  20 54        sub r5, r4
+61256  C2 F4 42 E5  movbz r4, [0xE542]                ; XRAM
+6125A  20 54        sub r5, r4
+6125C  7C 35        shr r5, #3
+6125E  F7 FA 8D EF  movb [0xEF8D], rl5                ; CAN object 8 data 6
+61262  F2 F4 9E E3  mov r4, [0xE39E]                  ; XRAM
+61266  E6 F5 FF 00  mov r5, #0x00FF
+6126A  46 F4 DB 18  cmp r4, #0x18DB
+6126E  EA 90 E8 12  jmpa cc_UGE, 0x612E8
+61272  06 F4 0C 00  add r4, #0x000C
+61276  E0 05        mov r5, #0
+61278  46 F4 80 0C  cmp r4, #0x0C80
+6127C  8D 04        jmpr cc_ULT, 0x61286
+6127E  26 F4 80 0C  sub r4, #0x0C80
+61282  06 F5 80 00  add r5, #0x0080
+61286  46 F4 40 06  cmp r4, #0x0640
+6128A  8D 04        jmpr cc_ULT, 0x61294
+6128C  26 F4 40 06  sub r4, #0x0640
+61290  06 F5 40 00  add r5, #0x0040
+61294  46 F4 20 03  cmp r4, #0x0320
+61298  8D 04        jmpr cc_ULT, 0x612A2
+6129A  26 F4 20 03  sub r4, #0x0320
+6129E  06 F5 20 00  add r5, #0x0020
+612A2  46 F4 90 01  cmp r4, #0x0190
+612A6  8D 04        jmpr cc_ULT, 0x612B0
+612A8  26 F4 90 01  sub r4, #0x0190
+612AC  06 F5 10 00  add r5, #0x0010
+612B0  46 F4 C8 00  cmp r4, #0x00C8
+612B4  8D 04        jmpr cc_ULT, 0x612BE
+612B6  26 F4 C8 00  sub r4, #0x00C8
+612BA  06 F5 08 00  add r5, #0x0008
+612BE  46 F4 64 00  cmp r4, #0x0064
+612C2  8D 04        jmpr cc_ULT, 0x612CC
+612C4  26 F4 64 00  sub r4, #0x0064
+612C8  06 F5 04 00  add r5, #0x0004
+612CC  46 F4 32 00  cmp r4, #0x0032
+612D0  8D 04        jmpr cc_ULT, 0x612DA
+612D2  26 F4 32 00  sub r4, #0x0032
+612D6  06 F5 02 00  add r5, #0x0002
+612DA  46 F4 19 00  cmp r4, #0x0019
+612DE  8D 04        jmpr cc_ULT, 0x612E8
+612E0  26 F4 19 00  sub r4, #0x0019
+612E4  06 F5 01 00  add r5, #0x0001
+612E8  F7 FA 8E EF  movb [0xEF8E], rl5                ; CAN object 8 data 7
+612EC  E6 F4 FF E7  mov r4, #0xE7FF
+612F0  F6 F4 80 EF  mov [0xEF80], r4                  ; CAN object 8 MCR
+612F4  EA 00 60 13  jmpa cc_UC, 0x61360
+612F8  F2 F4 00 EF  mov r4, [0xEF00]                  ; CAN C1CSR
+612FC  66 F4 01 80  and r4, #0x8001
+61300  EA 30 60 13  jmpa cc_NE, 0x61360
+61304  F2 F4 90 EF  mov r4, [0xEF90]                  ; CAN object 9 MCR
+61308  66 F4 C0 30  and r4, #0x30C0
+6130C  46 F4 80 10  cmp r4, #0x1080
+61310  EA 30 60 13  jmpa cc_NE, 0x61360
+61314  E6 F4 FF FA  mov r4, #0xFAFF
+61318  F6 F4 90 EF  mov [0xEF90], r4                  ; CAN object 9 MCR
+6131C  F3 F8 41 E3  movb rl4, [0xE341]                ; XRAM
+61320  F7 F8 97 EF  movb [0xEF97], rl4                ; CAN object 9 data 0
+61324  F3 F8 2B E4  movb rl4, [0xE42B]                ; XRAM
+61328  F7 F8 98 EF  movb [0xEF98], rl4                ; CAN object 9 data 1
+6132C  F3 F8 90 D0  movb rl4, [0xD090]                ; 0x0D090
+61330  F7 F8 99 EF  movb [0xEF99], rl4                ; CAN object 9 data 2
+61334  F3 F8 FE D1  movb rl4, [0xD1FE]                ; 0x0D1FE
+61338  F7 F8 9A EF  movb [0xEF9A], rl4                ; CAN object 9 data 3
+6133C  F2 F4 26 FA  mov r4, [0xFA26]                  ; IRAM
+61340  F7 F8 9B EF  movb [0xEF9B], rl4                ; CAN object 9 data 4
+61344  F7 F9 9C EF  movb [0xEF9C], rh4                ; CAN object 9 data 5
+61348  F2 F4 28 FA  mov r4, [0xFA28]                  ; IRAM
+6134C  F7 F8 9D EF  movb [0xEF9D], rl4                ; CAN object 9 data 6
+61350  F7 F9 9E EF  movb [0xEF9E], rh4                ; CAN object 9 data 7
+61354  E6 F4 FF E7  mov r4, #0xE7FF
+61358  F6 F4 90 EF  mov [0xEF90], r4                  ; CAN object 9 MCR
+6135C  EA 00 60 13  jmpa cc_UC, 0x61360
+61360  FC F5        pop r5
+61362  FC F4        pop r4
+61364  FC 88        pop PSW
+61366  DB 00        rets
