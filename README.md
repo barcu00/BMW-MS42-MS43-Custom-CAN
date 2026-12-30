@@ -11,6 +11,7 @@ Two additional CAN frames provide engine and tuning data for aftermarket display
 | ECU / firmware | Patch version | Test status | Files |
 |---|---|---|---|
 | MS43 / MS430069 (stock) | 1.5.3 | **TESTED** | [XDF and Hryder profile](MS43_0069/) |
+| MS43 / MS43X001 (MS4X Custom Firmware) | 1.5.3 | **UNTESTED** | [XDF and Hryder profiles](MS43X001/) |
 | MS43 / MS43X002 (MS4X Custom Firmware) | 1.5.3 | **UNTESTED** | [XDF and Hryder profiles](MS43X002/) |
 | MS42 / 0110C6 | 1.0 | **UNTESTED** | [XDF and Hryder profile](MS42_0110C6/) |
 
@@ -22,7 +23,7 @@ TESTED means vehicle operation of the MS430069 Custom CAN implementation has bee
 - Bit rate: 500 kbit/s
 - IDs: `0x6A1` and `0x6A2`
 - DLC: 8 bytes per frame
-- Nominal transmission rate: 25 Hz per ID (40 ms interval); verify actual timing on hardware, especially MS42 and MS43X002.
+- Nominal transmission rate: 25 Hz per ID (40 ms interval); verify actual timing on hardware, especially MS42, MS43X001 and MS43X002.
 - Byte order: little endian for 16-bit fields
 - All raw fields are unsigned. Apply the multiplier and offset after decoding.
 - No multiplexing, no prefix, no additional RX messages required for the application. Normal CAN hardware acknowledgement still applies.
@@ -42,7 +43,7 @@ TESTED means vehicle operation of the MS430069 Custom CAN implementation has bee
 
 Every field in this frame uses one unsigned byte. Knock retard is a positive magnitude; it is not a cylinder-specific value or a knock flag.
 
-**MS43X002 NativeFlex exception:** B0 contains the native MS4X flex fuel blend percentage (`ov_ff`), not AUX2 voltage. Use x × 100 / 255 and the corresponding NativeFlex JSON. Select the AUX2 XDF instead if both analog inputs must be available as 0–5 V.
+**MS43X001 / MS43X002 NativeFlex exception:** B0 contains the native MS4X flex fuel blend percentage (`ov_ff`), not AUX2 voltage. Use x × 100 / 255 and the corresponding NativeFlex JSON. Select the AUX2 XDF instead if both analog inputs must be available as 0–5 V.
 
 ## CAN frame 0x6A2 — Fuel & VANOS
 
@@ -66,9 +67,10 @@ Ignition load raw = B6 + 256 × B7
 |---|---:|
 | MS430069 | 0.021194781 |
 | MS42 0110C6 | 0.021194781 |
+| MS43X001 (both variants) | 0.04239 |
 | MS43X002 (both variants) | 0.04239 |
 
-Always use the JSON matching the installed firmware. MS43X002 uses a different load scale. These are ECU internal load values, not independent per-cylinder airflow measurements.
+Always use the JSON matching the installed firmware. MS43X001 and MS43X002 use a different load scale. These are ECU internal load values, not independent per-cylinder airflow measurements.
 
 ## Analog inputs and supply voltage
 
@@ -101,6 +103,8 @@ Use the specific sensor/controller calibration. Do not apply a second raw-to-vol
 Choose the correct firmware directory and **one** installation XDF:
 
 - [MS430069 — Custom CAN 1.5.3](MS43_0069/MS430069_CUSTOM_CAN_1.5.3_INSTALL.xdf) · [Hryder voltage JSON](MS43_0069/Hryder_MS43_153_Volty.json)
+- [MS43X001 — AUX2 voltage variant](MS43X001/Bartzmod_MS43X001_CUSTOM_CAN_1.5.3_AUX2.xdf) · [Hryder voltage JSON](MS43X001/Hryder_MS43X001_AUX2_Volty.json)
+- [MS43X001 — NativeFlex variant](MS43X001/Bartzmod_MS43X001_CUSTOM_CAN_1.5.3_NativeFlex.xdf) · [Hryder NativeFlex JSON](MS43X001/Hryder_MS43X001_NativeFlex_Volty.json)
 - [MS43X002 — AUX2 voltage variant](MS43X002/Bartzmod_MS43X002_CUSTOM_CAN_1.5.3_AUX2.xdf) · [Hryder voltage JSON](MS43X002/Hryder_MS43X002_AUX2_Volty.json)
 - [MS43X002 — NativeFlex variant](MS43X002/Bartzmod_MS43X002_CUSTOM_CAN_1.5.3_NativeFlex.xdf) · [Hryder NativeFlex JSON](MS43X002/Hryder_MS43X002_NativeFlex_Volty.json)
 - [MS42 0110C6 — Custom CAN 1.0](MS42_0110C6/MS42_0110C6_CUSTOM_CAN_1.0_INSTALL.xdf) · [Hryder voltage JSON](MS42_0110C6/Hryder_MS42_0110C6_Custom_CAN_Volty.json)
@@ -117,14 +121,15 @@ The XDF files are patch definitions, not flashers or complete firmware images. E
 ## Test notes
 
 - **MS430069:** vehicle operation reported by the project owner. Confirm the installed version and decoded signals in each setup.
+- **MS43X001:** both variants statically applied and reverted on all five official X001 full BINs (E39 B30 EU4 and E46 B22/B25/B30 EU4, E46 B30 US). All 18 original patch ranges and relevant native logger RAM operands verified against X002. ADC/VBAT and scheduler instruction models checked; physical ECU tests pending. See [MS43X001 technical notes](MS43X001/MS43X001_CUSTOM_CAN_README.txt).
 - **MS43X002:** static apply/revert verified on clean B22/B25/B30 references; changed ADC/VBAT encoding and scheduler behavior modeled. NativeFlex and AUX2 are alternative installations, never apply both.
 - **MS42 0110C6:** static apply/revert verified on five clean firmware references (E46 B20/B25/B28, E39 B28, Z3 B28); Community Patchlist v1.7.1 address ranges checked with no overlaps, Extended Log patch order checked. TX instruction-slice model executed payload and status cases; this is not full CPU/CAN emulation or hardware validation. See [MS42 technical notes](MS42_0110C6/MS42_0110C6_CUSTOM_CAN_README.txt).
-- Neither UNTESTED port has a measured hardware CPU-load, bus-off recovery or long-term stability result.
+- None of the UNTESTED ports has a measured hardware CPU-load, bus-off recovery or long-term stability result.
 
 ## References
 
 - [MS4X — MS42 firmware](https://github.com/ms4x-net/ms42)
-- [MS4X Custom Firmware — MS43X002](https://github.com/ms4x-net/MS43X-Custom-Firmware)
+- [MS4X Custom Firmware — MS43X001 / MS43X002](https://github.com/ms4x-net/MS43X-Custom-Firmware)
 - [MS42 Community Patchlist references](https://github.com/sostisoft/ecu-definitions/tree/main/BMW/MS42_M52TU)
 - [C166 assembler/disassembler used for MS42](https://github.com/therudywolf/MS4X)
 
